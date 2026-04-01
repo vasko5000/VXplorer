@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>V-Xplorer | Вашето пътешествие, Планирано до минута!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1D3557;--navy-l:#264573;--green:#2D6A4F;--green-l:#40916C;--orange:#E76F51;--orange-l:#F4A261;--bg:#F8F9FA;--text:#2D3748;--text-l:#718096;--fd:'Playfair Display',serif;--fb:'Montserrat',sans-serif;--s1:0 2px 4px rgba(0,0,0,.08);--s2:0 4px 12px rgba(0,0,0,.12);--s3:0 8px 30px rgba(0,0,0,.18);--r1:8px;--r2:12px;--r3:20px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--fb);font-size:16px;line-height:1.6;color:var(--text);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(29,53,87,.97);padding:.9rem 1.25rem}
+.nav-c{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-family:var(--fd);font-size:1.4rem;color:#fff;font-weight:700}.nav-logo span{color:var(--orange)}
+.nav-links{display:none;list-style:none;gap:2rem}.nav-links a{color:#fff;font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px}.nav-links a:hover{color:var(--orange)}
+.nav-cta{background:var(--orange);color:#fff;padding:.55rem 1.1rem;border-radius:var(--r1);font-weight:700;font-size:.82rem;white-space:nowrap}
+@media(min-width:768px){.nav-links{display:flex}}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6rem 1.25rem 5rem;position:relative;overflow:hidden;background:linear-gradient(160deg,#1D3557 0%,#264573 30%,#2D6A4F 65%,#E76F51 100%)}
+.hero-wave{position:absolute;bottom:0;left:0;right:0;z-index:1;line-height:0}.hero-wave svg{display:block;width:100%}
+.hero-content{position:relative;z-index:2;max-width:820px;width:100%}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);color:#fff;padding:.45rem 1.4rem;border-radius:50px;font-size:.82rem;font-weight:600;margin-bottom:1.2rem;border:1px solid rgba(255,255,255,.3)}
+.hero-sub{font-family:var(--fd);font-size:clamp(1.7rem,5.5vw,2.6rem);color:#fff;font-weight:700;margin-bottom:.6rem;line-height:1.2}
+.hero-title{font-family:var(--fd);font-size:clamp(1.2rem,3.5vw,1.8rem);color:var(--orange-l);line-height:1.25;margin-bottom:1.5rem}
+.hero-tag{font-size:.95rem;color:rgba(255,255,255,.88);max-width:520px;margin:0 auto 2.5rem;line-height:1.7}
+.hero-btns{display:flex;flex-direction:column;gap:.9rem;justify-content:center;align-items:center}
+@media(min-width:480px){.hero-btns{flex-direction:row}}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.7rem;border-radius:var(--r2);font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.5px;border:none;cursor:pointer;font-family:var(--fb);white-space:nowrap}
+.btn-p{background:var(--orange);color:#fff;box-shadow:0 4px 15px rgba(231,111,81,.4)}
+.btn-s{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.5)}
+.sec{padding:4rem 1.25rem}.sec-dark{background:var(--navy);color:#fff}.sec-alt{background:#fff}.sec-gray{background:var(--bg)}
+.con{max-width:1200px;margin:0 auto}
+.sec-hdr{text-align:center;margin-bottom:2.5rem}
+.sec-lbl{display:inline-block;background:var(--green);color:#fff;padding:.35rem .9rem;border-radius:50px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:.9rem}
+.sec-dark .sec-lbl,.why-bg .sec-lbl,.prt-sec .sec-lbl{background:var(--orange)}
+.sec-title{font-family:var(--fd);font-size:clamp(1.7rem,5vw,2.8rem);color:var(--navy);margin-bottom:.8rem}
+.sec-dark .sec-title,.why-bg .sec-title{color:#fff}
+.sec-sub{font-size:.95rem;color:var(--text-l);max-width:600px;margin:0 auto}
+.sec-dark .sec-sub,.why-bg .sec-sub{color:rgba(255,255,255,.7)}
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(min-width:768px){.feat-grid{grid-template-columns:repeat(4,1fr)}}
+.feat-card{background:#fff;padding:1.5rem;border-radius:var(--r3);box-shadow:var(--s2);border:1px solid rgba(0,0,0,.05)}
+.feat-ico{width:50px;height:50px;background:linear-gradient(135deg,var(--green),var(--green-l));border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+.feat-title{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.4rem}.feat-text{color:var(--text-l);font-size:.82rem;line-height:1.55}
+.why-bg{background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);color:#fff}
+.why-layout{display:flex;flex-direction:column;gap:2rem}
+.big-msg{background:rgba(231,111,81,.12);border:1px solid rgba(231,111,81,.25);border-radius:var(--r3);padding:2rem;text-align:center}
+.big-num{font-family:var(--fd);font-size:clamp(3.5rem,12vw,6rem);color:var(--orange);line-height:1}
+.big-msg p{font-size:1rem;color:rgba(255,255,255,.82);margin-top:.4rem}
+.big-divider{margin:1.2rem 0;height:1px;background:rgba(255,255,255,.1)}
+.big-quote{margin-top:1.2rem;padding:.9rem 1.2rem;background:rgba(255,255,255,.06);border-radius:var(--r2);font-size:1.1rem;font-weight:700;color:var(--orange-l)}
+.why-tables{display:grid;grid-template-columns:1fr;gap:1.5rem}
+@media(min-width:600px){.why-tables{grid-template-columns:1fr 1fr}}
+.why-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.why-table th{padding:.6rem .8rem;text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.1)}
+.why-table td{padding:.6rem .8rem;border-bottom:1px solid rgba(255,255,255,.07);color:#fff}
+.why-table tr:last-child td{background:rgba(231,111,81,.15);font-weight:600}
+.chk{color:#4ade80;font-weight:700}.crs{color:rgba(255,255,255,.25)}
+.rivals-title{font-size:.88rem;font-weight:700;color:var(--orange-l);margin-bottom:.9rem}
+.rival-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.82rem;gap:.5rem;color:#fff}
+.rival-row:last-child{border:none}.r-price{color:rgba(255,255,255,.45);font-size:.75rem}.r-adv{color:#4ade80;font-weight:700;font-size:.75rem}
+.steps{display:grid;grid-template-columns:1fr;gap:1.5rem}
+@media(min-width:600px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r3);padding:1.5rem;text-align:center}
+.step-num{width:64px;height:64px;background:linear-gradient(135deg,var(--orange),var(--orange-l));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:#fff;margin:0 auto 1rem;box-shadow:0 4px 20px rgba(231,111,81,.4)}
+.step-title{font-size:1rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.step-text{color:rgba(255,255,255,.7);font-size:.85rem;line-height:1.6;margin-bottom:.75rem}
+.step-list{text-align:left;list-style:none;padding:0}
+.step-list li{padding:.2rem 0;font-size:.8rem;color:rgba(255,255,255,.65)}
+.step-list li::before{content:'→ ';color:var(--orange-l)}
+.demo-wrap{text-align:center;margin-top:2.5rem}
+.btn-demo{background:var(--green);color:#fff;box-shadow:0 4px 15px rgba(45,106,79,.4)}
+.price-layout{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-bottom:2.5rem}
+@media(min-width:900px){.price-layout{grid-template-columns:2fr 3fr}}
+.price-explain{background:linear-gradient(135deg,var(--navy),var(--navy-l));color:#fff;padding:1.75rem;border-radius:var(--r3)}
+.price-explain h3{font-size:.95rem;font-weight:700;margin-bottom:1.1rem;color:var(--orange-l)}
+.p-step{display:flex;gap:.8rem;margin-bottom:.9rem;align-items:flex-start}
+.p-step-n{width:24px;height:24px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;color:#fff;margin-top:.1rem}
+.p-step-t{font-size:.85rem;color:rgba(255,255,255,.85);line-height:1.5}.p-step-t strong{color:var(--orange-l)}
+.p-deposit{margin-top:1rem;padding:.9rem;background:rgba(231,111,81,.15);border:1px solid rgba(231,111,81,.3);border-radius:var(--r1);font-size:.85rem;color:rgba(255,255,255,.9)}
+.calc-box{background:#fff;border-radius:var(--r3);box-shadow:var(--s3);padding:1.5rem;border:1px solid rgba(0,0,0,.06);overflow:hidden}
+.calc-box h3{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:1.1rem}
+.calc-ctrls{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:1.2rem}
+.calc-ctrl{display:flex;flex-direction:column;gap:4px;flex:1;min-width:130px}
+.calc-ctrl label{font-size:.68rem;font-weight:700;color:var(--text-l);text-transform:uppercase;letter-spacing:.5px}
+.calc-ctrl select{font-size:.82rem;padding:.55rem .7rem;border-radius:var(--r1);border:1.5px solid #e2e8f0;background:var(--bg);color:var(--text);font-family:var(--fb);width:100%}
+.calc-table{width:100%;border-collapse:collapse;font-size:.78rem;table-layout:fixed}
+.calc-table th{padding:.5rem .4rem;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--text-l);background:var(--bg);border-bottom:2px solid #e2e8f0;word-break:break-word}
+.calc-table td{padding:.5rem .4rem;border-bottom:1px solid #f0f4f8;color:var(--text);word-break:break-word}
+.calc-table td.pr{font-weight:700;color:var(--green)}
+.calc-note{font-size:.7rem;color:var(--text-l);margin-top:.7rem;padding-top:.7rem;border-top:1px solid #f0f4f8}
+.type-sel{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2rem}
+@media(min-width:600px){.type-sel{flex-direction:row}}
+.type-card{background:#fff;border:2px solid transparent;border-radius:var(--r2);padding:1.1rem;cursor:pointer;flex:1}
+.type-card.active{border-color:var(--orange);box-shadow:var(--s2)}
+.type-hdr{display:flex;align-items:center;gap:.6rem;margin-bottom:.3rem;flex-wrap:wrap}
+.type-ico{font-size:1.3rem}.type-name{font-weight:700;font-size:.9rem;color:var(--navy)}
+.type-mod{padding:.12rem .45rem;border-radius:20px;font-size:.7rem;font-weight:700}
+.mod-d{background:var(--green);color:#fff}.mod-b{background:#e2e8f0;color:var(--text)}.mod-p{background:var(--orange);color:#fff}
+.type-desc{color:var(--text-l);font-size:.8rem}
+.pkgs-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-bottom:2.5rem}
+@media(min-width:600px){.pkgs-grid{grid-template-columns:repeat(3,1fr)}}
+.pkg-card{background:#fff;border-radius:var(--r3);overflow:hidden;box-shadow:var(--s2);border:2px solid transparent}
+.pkg-card.feat{border-color:var(--orange)}
+.pkg-hdr{padding:1.25rem;text-align:center}.pkg-hdr.bsc{background:var(--navy)}.pkg-hdr.std{background:var(--green)}.pkg-hdr.prm{background:linear-gradient(135deg,var(--orange),var(--orange-l))}
+.pkg-name{font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:.2rem}.pkg-mod{font-size:.8rem;color:rgba(255,255,255,.75)}
+.pkg-feats{padding:1.25rem}
+.pkg-feat{display:flex;align-items:flex-start;gap:.6rem;padding:.3rem 0;font-size:.82rem}
+.ck{color:var(--green);font-weight:700;flex-shrink:0}.cx{color:#cbd5e0;flex-shrink:0}.pkg-feat.dis{color:#cbd5e0}
+.pts-title{font-size:.9rem;font-weight:700;color:var(--navy);margin:1.75rem 0 .7rem;display:flex;align-items:center;gap:.5rem}
+.pt-wrap{margin-bottom:1.75rem;border-radius:var(--r2);box-shadow:var(--s1);overflow:hidden}
+.pt{width:100%;border-collapse:collapse;font-size:.82rem;background:#fff;table-layout:fixed}
+.pt thead tr{background:var(--navy);color:#fff}
+.pt th{padding:.6rem .7rem;text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.3px;word-break:break-word}
+.pt td{padding:.6rem .7rem;border-bottom:1px solid #f0f4f8;word-break:break-word}.pt td.pr{font-weight:700;color:var(--green)}
+.grp-grid{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin-top:1rem}
+.grp-item{background:#fff;border-radius:var(--r2);padding:.8rem 1.2rem;text-align:center;box-shadow:var(--s1);flex:1;max-width:160px;min-width:90px}
+.grp-ico{font-size:1.3rem;margin-bottom:.2rem}.grp-lbl{font-size:.8rem;font-weight:600;color:var(--navy)}.grp-mod{font-size:.75rem;color:var(--orange);font-weight:700;margin-top:.2rem}
+.dest-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:500px){.dest-grid{grid-template-columns:1fr}}
+.dest-card{position:relative;border-radius:var(--r3);overflow:hidden;height:180px}
+.dest-bg{width:100%;height:100%}
+.dest-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.1) 60%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.1rem}
+.dest-name{font-family:var(--fd);font-size:1.1rem;font-weight:700;color:#fff}.dest-price{font-size:.78rem;color:rgba(255,255,255,.75);margin-top:.15rem}
+.dest-badge{position:absolute;top:.8rem;right:.8rem;background:var(--orange);color:#fff;font-size:.65rem;font-weight:700;padding:.18rem .6rem;border-radius:50px;text-transform:uppercase}
+.prt-sec{background:var(--navy);padding:4rem 1.25rem;color:#fff}
+.prt-main-title{font-family:var(--fd);font-size:clamp(1.5rem,4vw,2.2rem);color:#fff;text-align:center;margin-bottom:.5rem}
+.prt-main-sub{text-align:center;font-size:.9rem;color:rgba(255,255,255,.6);margin-bottom:2.5rem}
+.pay-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:2.5rem}
+@media(min-width:600px){.pay-grid{grid-template-columns:repeat(4,1fr)}}
+.pay-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:var(--r3);padding:1.75rem 1rem;text-align:center}
+.pay-ico{font-size:2.4rem;margin-bottom:.75rem}.pay-lbl{font-size:1rem;font-weight:700;color:#fff;margin-bottom:.3rem}.pay-det{font-size:.8rem;color:rgba(255,255,255,.55)}
+.divider{height:1px;background:rgba(255,255,255,.1);margin:2.5rem 0}
+.prt-cat{margin-bottom:2rem}
+.prt-cat-title{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.5);text-align:center;margin-bottom:1.1rem}
+.prt-row{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+.prt-logo{border-radius:var(--r2);overflow:hidden;opacity:.85;transition:transform .25s,opacity .25s}
+.prt-logo:hover{transform:translateY(-3px);opacity:1}.prt-logo svg{display:block;height:52px}
+.about-wrap{display:flex;flex-direction:column;align-items:center;gap:2rem;max-width:720px;margin:0 auto;text-align:center}
+@media(min-width:768px){.about-wrap{flex-direction:row;text-align:left}}
+.about-av{width:110px;height:110px;background:linear-gradient(135deg,var(--green),var(--navy));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.8rem;flex-shrink:0}
+.about-name{font-size:1.4rem;font-weight:700;color:var(--navy);margin-bottom:.75rem;font-family:var(--fd)}
+.about-bio{color:var(--text-l);line-height:1.8;margin-bottom:.75rem;font-size:.9rem}
+.about-tags{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+@media(min-width:768px){.about-tags{justify-content:flex-start}}
+.vtag{background:var(--bg);border:1px solid #e2e8f0;padding:.3rem .8rem;border-radius:50px;font-size:.75rem;font-weight:600;color:var(--text)}
+.cnt-methods{display:flex;flex-direction:column;gap:1rem;max-width:460px;margin:0 auto}
+.cnt-method{display:flex;align-items:center;gap:1.1rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:var(--r2);padding:1.1rem 1.3rem}
+.cnt-ico{font-size:1.4rem;flex-shrink:0}.cnt-lbl{font-size:.7rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px}.cnt-val{font-size:.92rem;font-weight:700;color:#fff}
+.footer{background:#0f1e30;color:rgba(255,255,255,.55);text-align:center;padding:2rem 1.25rem;font-size:.8rem}
+.footer-logo{font-family:var(--fd);font-size:1.4rem;color:#fff;margin-bottom:.4rem}.footer-logo span{color:var(--orange)}
+.tc{text-align:center}.mb3{margin-bottom:1.5rem}.mb4{margin-bottom:2rem}.sh3{color:var(--navy);font-size:1rem;font-weight:700}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-c">
+    <a href="#" class="nav-logo">V-<span>X</span>plorer</a>
+    <ul class="nav-links">
+      <li><a href="#features">Какво получаваш</a></li>
+      <li><a href="#why">Защо аз</a></li>
+      <li><a href="#how">Как работи</a></li>
+      <li><a href="#pricing">Цени</a></li>
+      <li><a href="#about">За мен</a></li>
+    </ul>
+    <a href="tel:+359884678057" class="nav-cta">📞 Свържи се</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-wave"><svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path fill="#F8F9FA" d="M0,35L80,30C160,25,320,15,480,20C640,25,800,45,960,50C1120,55,1280,40,1360,33L1440,26L1440,70L0,70Z"/></svg></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌍 Персонализирани пътеводители</div>
+    <p class="hero-sub">V-Xplorer — пътувай без да мислиш!</p>
+    <h1 class="hero-title">Вашето пътешествие,<br>Планирано до минута!</h1>
+    <p class="hero-tag">Получи детайлен интерактивен пътеводител с маршрут час по час, карти, бюджет и insider съвети. Работи офлайн като приложение.</p>
+    <div class="hero-btns">
+      <a href="https://regal-longma-278682.netlify.app/" target="_blank" class="btn btn-p">🇮🇹 Виж демо (Италия)</a>
+      <a href="tel:+359884678057" class="btn btn-s">📞 Свържи се с мен</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="features">
+  <div class="con">
+    <div class="sec-hdr"><span class="sec-lbl">Какво получаваш</span><h2 class="sec-title">Всичко за перфектното пътуване</h2><p class="sec-sub">Не просто списък с места — а пълен план, който работи</p></div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-ico">📅</div><h3 class="feat-title">Маршрут час по час</h3><p class="feat-text">Точно кога, къде и колко време. Без да губиш минута в чудене.</p></div>
+      <div class="feat-card"><div class="feat-ico">🗺️</div><h3 class="feat-title">Интерактивни карти</h3><p class="feat-text">Вградени визуални карти за всеки ден. Работят офлайн.</p></div>
+      <div class="feat-card"><div class="feat-ico">💰</div><h3 class="feat-title">Детайлен бюджет</h3><p class="feat-text">Знаеш точно колко ще похарчиш — по категории и по дни.</p></div>
+      <div class="feat-card"><div class="feat-ico">🎫</div><h3 class="feat-title">Билети и резервации</h3><p class="feat-text">Актуални цени + директни линкове за резервация.</p></div>
+      <div class="feat-card"><div class="feat-ico">🍕</div><h3 class="feat-title">Ресторанти и храна</h3><p class="feat-text">Препоръки с цени и какво да поръчаш. Без туристически капани.</p></div>
+      <div class="feat-card"><div class="feat-ico">📱</div><h3 class="feat-title">Работи офлайн</h3><p class="feat-text">Добави на Home Screen като приложение. Без интернет.</p></div>
+      <div class="feat-card"><div class="feat-ico">🗣️</div><h3 class="feat-title">Местни фрази</h3><p class="feat-text">Основни думи на местния език + съвети за манталитета.</p></div>
+      <div class="feat-card"><div class="feat-ico">⚠️</div><h3 class="feat-title">Важни предупреждения</h3><p class="feat-text">Виза, валута, безопасност, спешни номера.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec why-bg" id="why">
+  <div class="con">
+    <div class="sec-hdr"><span class="sec-lbl">Защо аз</span><h2 class="sec-title">Защо да не го правиш сам?</h2><p class="sec-sub">Сравни преди да решиш — резултатът е очевиден</p></div>
+    <div class="why-layout">
+      <div class="big-msg">
+        <div class="big-num">20ч</div>
+        <p>средно се губят в проучване за 7-дневно пътуване</p>
+        <div class="big-divider"></div>
+        <div class="big-num" style="color:#4ade80">€50</div>
+        <p>и получаваш готов план от А до Я</p>
+        <div class="big-quote">"Спести 20 часа проучване за €50"</div>
+      </div>
+      <div class="why-tables">
+        <div>
+          <table class="why-table">
+            <thead><tr><th>Платформа</th><th>Какво прави</th><th>Планира?</th></tr></thead>
+            <tbody>
+              <tr><td>TripAdvisor</td><td>Ревюта</td><td><span class="crs">✗</span></td></tr>
+              <tr><td>GetYourGuide</td><td>Продава tours</td><td><span class="crs">✗</span></td></tr>
+              <tr><td>Booking/Airbnb</td><td>Резервации</td><td><span class="crs">✗</span></td></tr>
+              <tr><td>Google Maps</td><td>Навигация</td><td><span class="crs">✗</span></td></tr>
+              <tr><td><strong>V-Xplorer</strong></td><td><strong>Готов план А→Я</strong></td><td><span class="chk">✓</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <p class="rivals-title">🎯 Истинските ми конкуренти:</p>
+          <div class="rival-row"><span>Salt &amp; Wind Travel</span><span class="r-price">$175/ден</span><span class="r-adv">3-4x по-евтино</span></div>
+          <div class="rival-row"><span>Jess.travel</span><span class="r-price">$99/ден</span><span class="r-adv">2x по-евтино</span></div>
+          <div class="rival-row"><span>The Curatour</span><span class="r-price">$750/7дни</span><span class="r-adv">7x по-евтино</span></div>
+          <div class="rival-row"><span>Сам да го правиш</span><span class="r-price">20+ часа</span><span class="r-adv">Спестяваш всичко</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-dark" id="how">
+  <div class="con">
+    <div class="sec-hdr"><span class="sec-lbl">Как работи</span><h2 class="sec-title">От идея до готов план</h2><p class="sec-sub">4 прости стъпки до перфектното пътуване</p></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3 class="step-title">Разкажи ми за пътуването</h3><p class="step-text">Държава, дати, бюджет, интереси. Избираш тип пътешественик и пакет.</p><ul class="step-list"><li>📍 Къде искаш да отидеш?</li><li>📆 Кога и за колко дни?</li><li>💶 Какъв е бюджетът?</li><li>👥 Колко души пътувате?</li><li>🧘 Тип пътешественик?</li></ul></div>
+      <div class="step"><div class="step-num">2</div><h3 class="step-title">Получаваш оферта</h3><p class="step-text">Изпращам ти варианти за полети и хотели. Избираш и плащаш 10€ капаро.</p><ul class="step-list"><li>✈️ 3-5 варианта за полети</li><li>🏨 3-5 варианта за хотели</li><li>⏱️ Отговор до 24 часа</li><li>💳 Плащаш само след одобрение</li></ul></div>
+      <div class="step"><div class="step-num">3</div><h3 class="step-title">Получаваш пътеводителя</h3><p class="step-text">Готов интерактивен сайт с всичко планирано. Плащаш остатъка и тръгваш!</p><ul class="step-list"><li>📱 Линк към твоя пътеводител</li><li>🔒 Работи офлайн</li><li>📅 Готово до 3-5 работни дни</li><li>🔄 Корекция (Премиум)</li></ul></div>
+      <div class="step"><div class="step-num">4</div><h3 class="step-title">Тръгваш подготвен!</h3><p class="step-text">Добавяш на Home Screen и имаш всичко в джоба — без стрес, без изненади.</p><ul class="step-list"><li>📲 Добавяш на Home Screen</li><li>✈️ Тръгваш без стрес</li><li>💬 Поддръжка при въпроси</li><li>📸 Наслаждаваш се на всяка минута</li></ul></div>
+    </div>
+    <div class="demo-wrap"><a href="https://regal-longma-278682.netlify.app/" target="_blank" class="btn btn-demo">🇮🇹 Виж реален пример — Италия 2026</a></div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="pricing">
+  <div class="con">
+    <div class="sec-hdr"><span class="sec-lbl">Цени</span><h2 class="sec-title">Избери своя пакет</h2><p class="sec-sub">Прозрачно ценообразуване, без скрити такси</p></div>
+    <div class="price-layout">
+      <div class="price-explain">
+        <h3>💡 Как работи ценообразуването:</h3>
+        <div class="p-step"><div class="p-step-n">1</div><div class="p-step-t">Избираш <strong>тип пътешественик</strong></div></div>
+        <div class="p-step"><div class="p-step-n">2</div><div class="p-step-t">Избираш <strong>пакет</strong></div></div>
+        <div class="p-step"><div class="p-step-n">3</div><div class="p-step-t">Избираш <strong>брой дни</strong> и <strong>хора</strong></div></div>
+        <div class="p-step"><div class="p-step-n">4</div><div class="p-step-t">Получаваш <strong>финална цена</strong> без изненади</div></div>
+        <div class="p-deposit">🎯 <strong>Капаро: 10€</strong> — след одобрение. Остатъкът при доставка.</div>
+      </div>
+      <div class="calc-box">
+        <h3>🧮 Изчисли цената си</h3>
+        <div class="calc-ctrls">
+          <div class="calc-ctrl"><label>Тип пътешественик</label><select id="cT"><option value="r">🧘 Релакс (-20%)</option><option value="m" selected>⚖️ Умерен (базова)</option><option value="e">🚀 Ентусиаст (+20%)</option></select></div>
+          <div class="calc-ctrl"><label>Брой пътуващи</label><select id="cP"><option value="0">1-2 души</option><option value="1">3-4 души (+3%)</option><option value="2">5-6 души (+7%)</option><option value="3">7-8 души (+10%)</option><option value="4">9-10 души (+12%)</option></select></div>
+        </div>
+        <table class="calc-table"><thead><tr><th>Продължителност</th><th>Базов</th><th>Стандарт</th><th>Премиум</th></tr></thead><tbody id="cBody"></tbody></table>
+        <p class="calc-note" id="cNote"></p>
+      </div>
+    </div>
+    <h3 class="tc mb3 sh3">Стъпка 1: Тип пътешественик</h3>
+    <div class="type-sel mb4">
+      <div class="type-card"><div class="type-hdr"><span class="type-ico">🧘</span><span class="type-name">Релакс</span><span class="type-mod mod-d">-20%</span></div><p class="type-desc">Малко забележителности, без бързане. Максимална почивка.</p></div>
+      <div class="type-card active"><div class="type-hdr"><span class="type-ico">⚖️</span><span class="type-name">Умерен</span><span class="type-mod mod-b">базова цена</span></div><p class="type-desc">Баланс между обиколки и почивка. Гъвкав график.</p></div>
+      <div class="type-card"><div class="type-hdr"><span class="type-ico">🚀</span><span class="type-name">Ентусиаст</span><span class="type-mod mod-p">+20%</span></div><p class="type-desc">Максимум забележителности. За тези, които искат всичко!</p></div>
+    </div>
+    <h3 class="tc mb3 sh3">Стъпка 2: Избери пакет</h3>
+    <div class="pkgs-grid">
+      <div class="pkg-card"><div class="pkg-hdr bsc"><div class="pkg-name">📋 Базов</div><div class="pkg-mod">стандартна цена</div></div><div class="pkg-feats"><div class="pkg-feat"><span class="ck">✓</span><span>Маршрут час по час</span></div><div class="pkg-feat"><span class="ck">✓</span><span>3 варианта полети и хотели</span></div><div class="pkg-feat"><span class="ck">✓</span><span>Карти офлайн</span></div><div class="pkg-feat"><span class="ck">✓</span><span>Обща бюджетна оценка</span></div><div class="pkg-feat"><span class="ck">✓</span><span>Препоръки ресторанти/барове</span></div><div class="pkg-feat"><span class="ck">✓</span><span>Опции за транспорт</span></div><div class="pkg-feat dis"><span class="cx">✗</span><span>Детайлен бюджет по дни</span></div><div class="pkg-feat dis"><span class="cx">✗</span><span>Insider tips</span></div><div class="pkg-feat dis"><span class="cx">✗</span><span>Исторически описания</span></div></div></div>
+      <div class="pkg-card feat"><div class="pkg-hdr std"><div class="pkg-name">📊 Стандарт</div><div class="pkg-mod">+10%</div></div><div class="pkg-feats"><div class="pkg-feat"><span class="ck">✓</span><span>Всичко от Базов</span></div><div class="pkg-feat"><span class="ck">✓</span><span>Детайлен бюджет по дни + входове</span></div><div class="pkg-feat"><span class="ck">✓</span><span>Транспорт детайлно (часове, билети)</span></div><div class="pkg-feat"><span class="ck">✓</span><span>Ресторанти/кафенета с детайли</span></div><div class="pkg-feat"><span class="ck">✓</span><span>⚠️ Важни предупреждения</span></div><div class="pkg-feat"><span class="ck">✓</span><span>✅ Пълен чеклист</span></div><div class="pkg-feat"><span class="ck">✓</span><span>💡 Insider tips</span></div><div class="pkg-feat dis"><span class="cx">✗</span><span>Исторически описания</span></div><div class="pkg-feat dis"><span class="cx">✗</span><span>Алтернативен план</span></div></div></div>
+      <div class="pkg-card"><div class="pkg-hdr prm"><div class="pkg-name">👑 Премиум</div><div class="pkg-mod">+20%</div></div><div class="pkg-feats"><div class="pkg-feat"><span class="ck">✓</span><span>Всичко от Стандарт</span></div><div class="pkg-feat"><span class="ck">✓</span><span>5 варианта полети и хотели</span></div><div class="pkg-feat"><span class="ck">✓</span><span>📖 Исторически описания</span></div><div class="pkg-feat"><span class="ck">✓</span><span>🌦️ Алтернативен план / лошо време</span></div><div class="pkg-feat"><span class="ck">✓</span><span>⚡ Приоритетно изпълнение</span></div><div class="pkg-feat"><span class="ck">✓</span><span>🎪 Скрити локални места</span></div><div class="pkg-feat"><span class="ck">✓</span><span>🏖️ Плажове и природа детайли</span></div><div class="pkg-feat"><span class="ck">✓</span><span>🌙 Нощен живот и препоръки</span></div><div class="pkg-feat"><span class="ck">✓</span><span>🗺️ Хартиен носител +5€ (БГ)</span></div></div></div>
+    </div>
+    <h3 class="tc mb3 sh3">Стъпка 3: Цени по дни (1-2 души)</h3>
+    <p class="pts-title">🧘 Релакс (-20%)</p>
+    <div class="pt-wrap"><table class="pt"><thead><tr><th>Продължителност</th><th>📋 Базов</th><th>📊 Стандарт</th><th>👑 Премиум</th></tr></thead><tbody><tr><td>до 2 дни / 1 нощ</td><td class="pr">8€</td><td class="pr">9€</td><td class="pr">10€</td></tr><tr><td>до 4-5 дни / 3 нощи</td><td class="pr">20€</td><td class="pr">22€</td><td class="pr">24€</td></tr><tr><td>до 6-7 дни / 5 нощи</td><td class="pr">32€</td><td class="pr">35€</td><td class="pr">38€</td></tr><tr><td>до 9-10 дни / 8 нощи</td><td class="pr">48€</td><td class="pr">53€</td><td class="pr">58€</td></tr><tr><td>до 11-12 дни / 10 нощи</td><td class="pr">56€</td><td class="pr">62€</td><td class="pr">67€</td></tr></tbody></table></div>
+    <p class="pts-title">⚖️ Умерен (базова цена)</p>
+    <div class="pt-wrap"><table class="pt"><thead><tr><th>Продължителност</th><th>📋 Базов</th><th>📊 Стандарт</th><th>👑 Премиум</th></tr></thead><tbody><tr><td>до 2 дни / 1 нощ</td><td class="pr">10€</td><td class="pr">11€</td><td class="pr">12€</td></tr><tr><td>до 4-5 дни / 3 нощи</td><td class="pr">25€</td><td class="pr">28€</td><td class="pr">30€</td></tr><tr><td>до 6-7 дни / 5 нощи</td><td class="pr">40€</td><td class="pr">44€</td><td class="pr">48€</td></tr><tr><td>до 9-10 дни / 8 нощи</td><td class="pr">60€</td><td class="pr">66€</td><td class="pr">72€</td></tr><tr><td>до 11-12 дни / 10 нощи</td><td class="pr">70€</td><td class="pr">77€</td><td class="pr">84€</td></tr></tbody></table></div>
+    <p class="pts-title">🚀 Ентусиаст (+20%)</p>
+    <div class="pt-wrap mb4"><table class="pt"><thead><tr><th>Продължителност</th><th>📋 Базов</th><th>📊 Стандарт</th><th>👑 Премиум</th></tr></thead><tbody><tr><td>до 2 дни / 1 нощ</td><td class="pr">12€</td><td class="pr">13€</td><td class="pr">14€</td></tr><tr><td>до 4-5 дни / 3 нощи</td><td class="pr">30€</td><td class="pr">33€</td><td class="pr">36€</td></tr><tr><td>до 6-7 дни / 5 нощи</td><td class="pr">48€</td><td class="pr">53€</td><td class="pr">58€</td></tr><tr><td>до 9-10 дни / 8 нощи</td><td class="pr">72€</td><td class="pr">79€</td><td class="pr">86€</td></tr><tr><td>до 11-12 дни / 10 нощи</td><td class="pr">84€</td><td class="pr">92€</td><td class="pr">101€</td></tr></tbody></table></div>
+    <h3 class="tc mb3 sh3">Стъпка 4: Групови надценки</h3>
+    <div class="grp-grid">
+      <div class="grp-item"><div class="grp-ico">👫</div><div class="grp-lbl">1-2 души</div><div class="grp-mod">без надценка</div></div>
+      <div class="grp-item"><div class="grp-ico">👨‍👩‍👦</div><div class="grp-lbl">3-4 души</div><div class="grp-mod">+3%</div></div>
+      <div class="grp-item"><div class="grp-ico">👨‍👩‍👧‍👦</div><div class="grp-lbl">5-6 души</div><div class="grp-mod">+7%</div></div>
+      <div class="grp-item"><div class="grp-ico">👨‍👨‍👦‍👦</div><div class="grp-lbl">7-8 души</div><div class="grp-mod">+10%</div></div>
+      <div class="grp-item"><div class="grp-ico">🚌</div><div class="grp-lbl">9-10 души</div><div class="grp-mod">+12%</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-gray" id="destinations">
+  <div class="con">
+    <div class="sec-hdr"><span class="sec-lbl">Дестинации</span><h2 class="sec-title">Накъде те влече сърцето?</h2><p class="sec-sub">Планирам пътувания по целия свят — избери своя континент</p></div>
+    <div class="dest-grid">
+      <div class="dest-card"><div class="dest-bg" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)"><svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:.35"><path d="M120,80 L160,60 L200,70 L230,55 L260,75 L250,100 L220,110 L190,120 L160,105 L130,110 Z" fill="rgba(74,158,255,.2)" stroke="#4a9eff" stroke-width="1.5"/><circle cx="165" cy="88" r="4" fill="#4a9eff" opacity=".8"/><circle cx="200" cy="72" r="4" fill="#4a9eff" opacity=".8"/></svg></div><div class="dest-ov"><div class="dest-name">🌍 Европа &amp; Близкия изток</div><div class="dest-price">от 10€ · Достъпно сега</div></div></div>
+      <div class="dest-card"><div class="dest-bg" style="background:linear-gradient(135deg,#2d1b00,#5c3300,#8b5000)"><svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:.35"><path d="M150,35 L165,32 L178,42 L182,70 L176,105 L165,130 L150,148 L138,138 L132,110 L130,80 L128,55 Z" fill="rgba(255,165,0,.2)" stroke="#ffa500" stroke-width="1.5"/></svg></div><div class="dest-ov"><div class="dest-name">🌍 Африка</div><div class="dest-price">от 15€ · Очаквайте скоро</div></div><div class="dest-badge">Скоро</div></div>
+      <div class="dest-card"><div class="dest-bg" style="background:linear-gradient(135deg,#1a0a2e,#2d1b4e,#3d1040)"><svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:.35"><path d="M160,30 L210,48 L235,80 L225,118 L200,138 L170,148 L148,130 L138,100 L142,68 L158,48 Z" fill="rgba(200,100,255,.18)" stroke="#c864ff" stroke-width="1.5"/></svg></div><div class="dest-ov"><div class="dest-name">🌏 Азия &amp; Океания</div><div class="dest-price">от 15€ · Очаквайте скоро</div></div><div class="dest-badge">Скоро</div></div>
+      <div class="dest-card"><div class="dest-bg" style="background:linear-gradient(135deg,#001a0a,#003d1f,#005a30)"><svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:.35"><path d="M148,25 L162,28 L168,55 L162,80 L155,108 L148,148 L138,138 L132,112 L136,85 L132,58 Z" fill="rgba(0,200,100,.18)" stroke="#00c864" stroke-width="1.5"/></svg></div><div class="dest-ov"><div class="dest-name">🌎 Америка</div><div class="dest-price">от 20€ · Очаквайте скоро</div></div><div class="dest-badge">Скоро</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec prt-sec" id="partners">
+  <div class="con">
+    <h2 class="prt-main-title">Начини на плащане</h2>
+    <p class="prt-main-sub">Избери най-удобния за теб начин</p>
+    <div class="pay-grid">
+      <div class="pay-item"><div class="pay-ico">🏦</div><div class="pay-lbl">Банков превод</div><div class="pay-det">IBAN при заявка</div></div>
+      <div class="pay-item"><div class="pay-ico">💳</div><div class="pay-lbl">Revolut</div><div class="pay-det">Бързо и лесно</div></div>
+      <div class="pay-item"><div class="pay-ico">🤝</div><div class="pay-lbl">Лично предаване</div><div class="pay-det">Среща в София</div></div>
+      <div class="pay-item"><div class="pay-ico">📦</div><div class="pay-lbl">Куриер</div><div class="pay-det">Еконт / Спиди</div></div>
+    </div>
+    <div class="divider"></div>
+    <h2 class="prt-main-title">Работя с най-добрите платформи</h2>
+    <p class="prt-main-sub">Само проверени и надеждни партньори</p>
+    <div class="prt-cat"><p class="prt-cat-title">✈️ Полети</p><div class="prt-row"><div class="prt-logo"><svg viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="52" rx="10" fill="#C6007E"/><text x="80" y="33" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="white">Wizz Air</text></svg></div><div class="prt-logo"><svg viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="52" rx="10" fill="#073590"/><text x="80" y="33" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="17" fill="#F7D117">RYANAIR</text></svg></div></div></div>
+    <div class="prt-cat"><p class="prt-cat-title">🏨 Хотели</p><div class="prt-row"><div class="prt-logo"><svg viewBox="0 0 180 52" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="52" rx="10" fill="#003580"/><text x="90" y="33" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="17" fill="white">Booking.com</text></svg></div><div class="prt-logo"><svg viewBox="0 0 150 52" xmlns="http://www.w3.org/2000/svg"><rect width="150" height="52" rx="10" fill="#E8384F"/><text x="75" y="33" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="white">trivago</text></svg></div></div></div>
+    <div class="prt-cat"><p class="prt-cat-title">🚂 Транспорт в дестинацията</p><div class="prt-row"><div class="prt-logo"><svg viewBox="0 0 130 52" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="52" rx="10" fill="#00D676"/><text x="65" y="33" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="19" fill="white">omio</text></svg></div><div class="prt-logo"><svg viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="52" rx="10" fill="#00843D"/><text x="80" y="33" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="17" fill="white">trainline</text></svg></div><div class="prt-logo"><svg viewBox="0 0 145 52" xmlns="http://www.w3.org/2000/svg"><rect width="145" height="52" rx="10" fill="#1A73E8"/><text x="72" y="33" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="17" fill="white">Trip.com</text></svg></div></div></div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="about">
+  <div class="con">
+    <div class="sec-hdr"><span class="sec-lbl">За мен</span><h2 class="sec-title">Човекът зад V-Xplorer</h2></div>
+    <div class="about-wrap">
+      <div class="about-av">🏔️</div>
+      <div>
+        <h3 class="about-name">Васил Христов</h3>
+        <p class="about-bio">Роден в Котел, живея в София, на 28 години. По професия — дигитален маркетинг и организационно планиране. Но истинската ми страст е пътуването: <strong>19 държави, 3 континента</strong> — Европа, Азия и Африка.</p>
+        <p class="about-bio">Планинар, спортист и критик по природа. Екстроверт и анализатор — обичам да откривам скритото и да изживявам екстремни преживявания. Ценя времето — своето и твоето.</p>
+        <p class="about-bio">Създадох V-Xplorer защото знам колко часове се губят в tabs и форуми. <strong>Ти заслужаваш да тръгнеш подготвен</strong> — с план, в който можеш да се довериш напълно.</p>
+        <div class="about-tags"><span class="vtag">🏔️ Планинар</span><span class="vtag">🌍 19 държави</span><span class="vtag">🌏 3 континента</span><span class="vtag">📍 София</span><span class="vtag">💡 Детайлист</span><span class="vtag">⚡ Екстремни преживявания</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-dark" id="contact">
+  <div class="con">
+    <div class="sec-hdr"><span class="sec-lbl">Контакти</span><h2 class="sec-title">Готов за следващото приключение?</h2><p class="sec-sub">Свържи се с мен и да започнем планирането!</p></div>
+    <div class="cnt-methods">
+      <a href="tel:+359884678057" class="cnt-method"><span class="cnt-ico">📞</span><div><div class="cnt-lbl">Телефон / Viber</div><div class="cnt-val">+359 88 467 8057</div></div></a>
+      <a href="mailto:vasilhristov5000@gmail.com" class="cnt-method"><span class="cnt-ico">📧</span><div><div class="cnt-lbl">Email</div><div class="cnt-val">vasilhristov5000@gmail.com</div></div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-logo">V-<span>X</span>plorer</div>
+  <p>Вашето пътешествие, Планирано до минута!</p>
+  <p style="margin-top:.9rem;opacity:.4">© 2026 V-Xplorer · Васил Христов · София, България</p>
+</footer>
+
+<script>
+var bp=[{l:"до 2 дни / 1 нощ",b:10},{l:"до 4-5 дни / 3 нощи",b:25},{l:"до 6-7 дни / 5 нощи",b:40},{l:"до 9-10 дни / 8 нощи",b:60},{l:"до 11-12 дни / 10 нощи",b:70}];
+var tm={r:.8,m:1,e:1.2};var tl={r:"Релакс -20%",m:"Умерен",e:"Ентусиаст +20%"};
+var pm=[1,1.03,1.07,1.10,1.12];var pl=["без надценка","+3%","+7%","+10%","+12%"];
+function upd(){
+  var t=document.getElementById('cT').value,p=parseInt(document.getElementById('cP').value),h='';
+  bp.forEach(function(r){h+='<tr><td>'+r.l+'</td>';[1,1.10,1.20].forEach(function(k){h+='<td class="pr">'+Math.round(r.b*tm[t]*pm[p]*k)+'€</td>';});h+='</tr>';});
+  document.getElementById('cBody').innerHTML=h;
+  document.getElementById('cNote').textContent='Тип: '+tl[t]+' · '+pl[p];
+}
+document.getElementById('cT').addEventListener('change',upd);
+document.getElementById('cP').addEventListener('change',upd);
+upd();
+document.querySelectorAll('.type-card').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.type-card').forEach(function(x){x.classList.remove('active');});this.classList.add('active');});});
+</script>
+
+</body>
+</html>
